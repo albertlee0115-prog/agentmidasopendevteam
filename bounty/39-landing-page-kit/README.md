@@ -2,7 +2,7 @@
 
 Five distinct, interactive React + TypeScript landing page templates for [Bounty #39](https://github.com/bujiproject-art/agentmidasopendevteam/blob/main/BOUNTIES.md), with a gallery and shared Agent Midas design language.
 
-This is a portable contribution proposal for the public, documentation-only repository. It does not claim integration with an Agent Midas host application that was not supplied here, maintainer approval, a completed CLA, or a bounty award. The bounty's published scope is “5 conversion-optimized landing page templates”; the pages use clear actions, appropriate content sequences and accessible feedback, but no conversion improvement has been measured or claimed.
+This is a portable contribution proposal for the public, documentation-only repository. It does not claim integration with an Agent Midas host application that was not supplied here, maintainer approval or a bounty award. The bounty's published scope is “5 conversion-optimized landing page templates”; the pages use clear actions, appropriate content sequences and accessible feedback, but no conversion improvement has been measured or claimed.
 
 ## The collection
 
@@ -121,7 +121,7 @@ File creation and download initiation failures are caught. An error alert appear
 
 Before real publication, replace the sample program, dates, roles and concept roadmap; provide verified product/service claims; connect forms to an approved backend with server validation, rate limiting and appropriate privacy information; provide truthful delivery/booking states; and validate the host application's routing, styles, security policy and accessibility. Define analytics and a baseline before making any claim about conversion performance.
 
-The CLA, claim status, existing competing submissions and acceptance remain maintainer decisions. No claim, PR, account, signature, external message, deployment or payment action was performed as part of this local implementation.
+The associated pull request records the contributor-authorized CLA statement and submission status. Developer account onboarding, existing competing submissions, bounty eligibility and acceptance still require maintainer confirmation. This code does not establish an award, deployment or payment.
 
 ## Attribution and AI disclosure
 
