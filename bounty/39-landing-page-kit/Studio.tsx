@@ -77,7 +77,21 @@ function InquiryForm() {
       className="mk-inquiry-form"
       onSubmit={submit}
       noValidate
-      onChange={() => {
+      onChange={(event) => {
+        const field = event.target;
+        if (
+          field instanceof HTMLInputElement ||
+          field instanceof HTMLTextAreaElement
+        ) {
+          const name = field.name;
+          if (name === "name" || name === "email" || name === "brief") {
+            setErrors((current) => {
+              const next = { ...current };
+              delete next[name];
+              return next;
+            });
+          }
+        }
         if (draft) {
           setDraft(null);
           setDownloaded(false);

@@ -279,7 +279,20 @@ export function WorkshopTemplate() {
           <form
             onSubmit={reserve}
             noValidate
-            onChange={() => setReservation(null)}
+            onChange={(event) => {
+              const field = event.target;
+              if (field instanceof HTMLInputElement) {
+                const name = field.name;
+                if (name === "name" || name === "email") {
+                  setErrors((current) => {
+                    const next = { ...current };
+                    delete next[name];
+                    return next;
+                  });
+                }
+              }
+              setReservation(null);
+            }}
           >
             <fieldset className="mk-session-picker">
               <legend>Choose a sample session</legend>

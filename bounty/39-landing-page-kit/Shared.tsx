@@ -239,5 +239,25 @@ export function FieldError({
   ) : null;
 }
 
-export const emailIsValid = (email: string): boolean =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+// Practical validation for unquoted addresses; this does not verify delivery.
+export function emailIsValid(email: string): boolean {
+  if (email.length > 254) return false;
+  const parts = email.split("@");
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  if (
+    local.length > 64 ||
+    !/^[a-z0-9!#$%&'*+/=?^_\x60{|}~.-]+$/i.test(local) ||
+    local.startsWith(".") ||
+    local.endsWith(".") ||
+    local.includes("..")
+  )
+    return false;
+  const labels = domain.split(".");
+  return (
+    labels.length >= 2 &&
+    labels.every((label) =>
+      /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label),
+    )
+  );
+}

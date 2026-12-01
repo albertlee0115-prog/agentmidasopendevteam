@@ -12,11 +12,6 @@
   font-weight: 100 800;
   font-display: swap;
 }
-html {
-  background: #0a0a0a;
-  scroll-behavior: smooth;
-  scroll-padding-top: 2rem;
-}
 .mk-root,
 .mk-root *,
 .mk-root *::before,
@@ -1749,9 +1744,6 @@ html {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .mk-root *,
   .mk-root *::before,
   .mk-root *::after {

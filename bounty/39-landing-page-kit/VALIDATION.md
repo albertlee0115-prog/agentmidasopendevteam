@@ -29,9 +29,15 @@ Final browser toolchain: **Chromium 159.0.8154.6** and **WebKit 27.2**. The prod
 
 The download error paths also passed **8/8 fault-injection cases**: both browser engines, both downloadable resources, and failures during object-URL creation or download initiation. Each case checks an accessible error, removal of old success feedback, retained draft/content, a successful real-file retry, removed temporary links, revoked object URLs, and no uncaught browser error. The mobile error states were also checked with axe in Chromium.
 
+The automated PR review's form and CSS findings were verified and corrected. An additional **8/8 regression cases** passed across Chromium and WebKit:
+
+- Launch rejects consecutive domain dots, invalid domain labels, malformed local parts and length-limit violations. Common plus-tagged addresses, subdomains, apostrophes and punycode domains remain accepted.
+- Launch, Studio and Workshop clear an edited field's old error and `aria-invalid` flag, retain errors on untouched fields, reject malformed emails on resubmission and invalidate old success feedback after edits.
+- With the kit's global stylesheet still loaded, unrelated host content retains the browser's document background, text color and scrolling defaults, with and without reduced motion.
+
 Reports and test runners are kept outside the product source so no testing package is added to this repository. Desktop and 375px screenshots are included in `screenshots/` for PR review.
 
-The keyboard runner verifies actual focus before sending arrow keys to each tab, then checks both selected state and focus. An earlier unscoped key event produced a transient failure; the final run uses the tab as the explicit keyboard target.
+The keyboard runner verifies actual focus before sending arrow keys to each tab, then checks both selected state and focus. Initial concurrent browser runs had startup failures before React mounted. The separate reference harness now provides a mount-readiness signal, and the final runners execute sequentially and wait for that signal before interacting. These checks cover the initialized app; input during hydration and performance under concurrent test-browser load were not verified. No testing marker is added to the portable kit.
 
 ## Accessibility and visual matrix
 

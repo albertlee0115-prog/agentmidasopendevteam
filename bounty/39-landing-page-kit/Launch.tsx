@@ -40,6 +40,7 @@ function WaitlistForm() {
           value={email}
           onChange={(event) => {
             setEmail(event.target.value);
+            setError("");
             setSubmittedEmail("");
           }}
           aria-invalid={Boolean(error)}

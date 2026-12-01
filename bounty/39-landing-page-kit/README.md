@@ -22,7 +22,7 @@ Every template has its own composition and visitor journey. All illustration is 
 Requirements: an existing React 19 + TypeScript 5 application. The reference preview uses Next.js 16.4.6 App Router. The kit itself has no Next-specific imports, additional runtime packages beyond the host React installation, API routes or environment variables. No `package.json`, lockfile or installed package was added to this repository.
 
 1. Copy this directory into your application's component tree, preserving `fonts/` and the CSS files.
-2. Import `styles.css` once from the application's global style entry or root layout. The CSS uses an `mk-` prefix, hardcoded brand colors, locally hosted fonts and a small `html` background/scroll rule. Review that global rule when integrating into an existing site.
+2. Import `styles.css` once from the application's global style entry or root layout. The CSS uses an `mk-` prefix, hardcoded brand colors and locally hosted fonts. Element rules stay within `.mk-root`; the kit does not set the host document's background or scrolling behavior.
 3. Mount the gallery and each template at the routes in the table above. Import components directly or through `index.ts`.
 4. If using a route prefix, edit the two destinations in `routes.ts`. The gallery, brand link and template switcher all use this central mapping. In-page section links continue to work without changes.
 5. Replace illustrative content and local demo handlers with verified production content and your existing approved services before publishing a real offer.
@@ -102,6 +102,8 @@ The typography, section breaks and hero line breaks are intentionally part of ea
 - **Launch:** validates the email locally and displays a clear demo result. It does not create a subscription or add anyone to a mailing list. The roadmap states that it is illustrative and has no delivery commitment.
 - **Persistence:** form values and confirmations live only in component memory. There are no cookies, local storage, analytics, tracking pixels or network submissions. Refreshing or leaving the page clears the preview; downloaded files remain wherever the browser saves them.
 - **External links:** the official developer-program link comes from the repository README. Its current remote behavior is not part of the local demo verification.
+
+All three forms share a practical email check for unquoted ASCII addresses and dotted domains, including plus tags, subdomains and punycode domains. It rejects empty or overlong labels, consecutive dots and invalid label characters. It does not verify domain existence or mailbox delivery, and is not a complete RFC email parser. Editing a field clears its previous validation message; other fields' errors remain until those fields are edited. Submission validates the full form again.
 
 ## Accessibility and responsive behavior
 
